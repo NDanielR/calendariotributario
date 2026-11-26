@@ -18,65 +18,67 @@ import com.dasther.calendariotributario.repository.PersonRepository;
 @Service
 @Transactional
 public class PersonServiceImpl implements PersonService {
-    private final PersonRepository repository;
-    private final EncryptionService encryption;
-    private final PersonMapper mapper;
+    private final PersonRepository personRepository;
+    private final EncryptionService encryptionService;
+    private final PersonMapper personMapper;
 
-    public PersonServiceImpl(PersonRepository repository, EncryptionService encryption, PersonMapper mapper) {
-        this.repository = repository;
-        this.encryption = encryption;
-        this.mapper = mapper;
+    public PersonServiceImpl(PersonRepository personRepository, 
+            EncryptionService encryptionService, 
+            PersonMapper personMapper) {
+        this.personRepository = personRepository;
+        this.encryptionService = encryptionService;
+        this.personMapper = personMapper;
     }
 
     @Override
     public List<PersonResponseDto> getAll() {
-        return repository.findAll().stream()
-                .map(mapper::toResponse)
+        return personRepository.findAll().stream()
+                .map(personMapper::toResponse)
                 .toList();
     }
 
     @Override
     public PersonResponseDto getById(long id) {
-        var person = repository.findById(id)
+        var person = personRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "No existe una persona con esa cedula"));
 
-        return mapper.toResponse(person);
+        return personMapper.toResponse(person);
     }
 
     @Override
     public PersonResponseDto create(PersonCreateDto dto) {
 
-        var person = mapper.toEntity(dto);
-        person.setPasswordDian(encryption.encrypt(dto.passwordDian()));
-        person.setPasswordTownHall(encryption.encrypt(dto.passwordTownHall()));
+        var person = personMapper.toEntity(dto);
+        person.setPasswordDian(encryptionService.encrypt(dto.passwordDian()));
+        person.setPasswordTownHall(encryptionService.encrypt(dto.passwordTownHall()));
 
-        var saved = repository.save(person);
-        return mapper.toResponse(saved);
+        var saved = personRepository.save(person);
+        return personMapper.toResponse(saved);
     }
 
     @Override
     public PersonResponseDto update(PersonUpdateDto dto) {
         
-        var actualPerson = repository.findById(dto.idCard())
+        var actualPerson = personRepository.findById(dto.idCard())
                 .orElseThrow(() -> new EntityNotFoundException(
                         "No existe una persona con esa cedula"));
 
-        var person = mapper.toEntity(dto);
+        var person = personMapper.toEntity(dto);
         person.setPasswordDian(actualPerson.getPasswordDian());
         person.setPasswordTownHall(actualPerson.getPasswordTownHall());
 
-        person = repository.save(person);
-        return mapper.toResponse(person);
+        person = personRepository.save(person);
+        return personMapper.toResponse(person);
     }
 
     @Override
     public void delete(Long id) {
-        var person = repository.findById(id)
+        var person = personRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "No existe una persona con esa cedula"));
 
-        repository.delete(person);
+        personRepository.delete(person);
     }
     
 }
