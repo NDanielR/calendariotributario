@@ -3,27 +3,27 @@ package com.dasther.calendariotributario.service.impl;
 import com.dasther.calendariotributario.service.EncryptionService;
 import com.dasther.calendariotributario.service.PersonService;
 
-import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+
 import com.dasther.calendariotributario.model.dto.person.PersonCreateDto;
 import com.dasther.calendariotributario.model.dto.person.PersonResponseDto;
 import com.dasther.calendariotributario.model.dto.person.PersonUpdateDto;
+import com.dasther.calendariotributario.exception.person.PersonAlreadyExistsException;
+import com.dasther.calendariotributario.exception.person.PersonNotFoundException;
 import com.dasther.calendariotributario.mapper.PersonMapper;
 import com.dasther.calendariotributario.repository.PersonRepository;
 
 @Service
-@Transactional
 public class PersonServiceImpl implements PersonService {
     private final PersonRepository personRepository;
     private final EncryptionService encryptionService;
     private final PersonMapper personMapper;
 
-    public PersonServiceImpl(PersonRepository personRepository, 
-            EncryptionService encryptionService, 
+    public PersonServiceImpl(PersonRepository personRepository,
+            EncryptionService encryptionService,
             PersonMapper personMapper) {
         this.personRepository = personRepository;
         this.encryptionService = encryptionService;
@@ -40,14 +40,17 @@ public class PersonServiceImpl implements PersonService {
     @Override
     public PersonResponseDto getById(long id) {
         var person = personRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "No existe una persona con esa cedula"));
+                .orElseThrow(PersonNotFoundException::new);
 
         return personMapper.toResponse(person);
     }
 
     @Override
     public PersonResponseDto create(PersonCreateDto dto) {
+
+        if (personRepository.existsById(dto.idCard())) {
+            throw new PersonAlreadyExistsException();
+        }
 
         var person = personMapper.toEntity(dto);
         person.setPasswordDian(encryptionService.encrypt(dto.passwordDian()));
@@ -59,10 +62,9 @@ public class PersonServiceImpl implements PersonService {
 
     @Override
     public PersonResponseDto update(PersonUpdateDto dto) {
-        
+
         var actualPerson = personRepository.findById(dto.idCard())
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "No existe una persona con esa cedula"));
+                .orElseThrow(PersonNotFoundException::new);
 
         var person = personMapper.toEntity(dto);
         person.setPasswordDian(actualPerson.getPasswordDian());
@@ -75,10 +77,9 @@ public class PersonServiceImpl implements PersonService {
     @Override
     public void delete(Long id) {
         var person = personRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "No existe una persona con esa cedula"));
+                .orElseThrow(PersonNotFoundException::new);
 
         personRepository.delete(person);
     }
-    
+
 }

@@ -22,7 +22,7 @@ public record PersonUpdateDto(
         @Size(max = 255) 
         String userNameTownHall,
         
-        String passwordTownHall) {
+        String passwordTownHall) implements PersonIdentificable {
 
     /*@Override
     public String toString() {

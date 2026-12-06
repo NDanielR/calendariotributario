@@ -1,0 +1,5 @@
+{"properties": [{
+  "name": "app.security.encryption-key",
+  "type": "java.lang.String",
+  "description": "Clave AES codificada en Base64. Debe contener exactamente 32 bytes al decodificarse. Se obtiene de PERSON_CREDENTIALS_KEY."
+}]}

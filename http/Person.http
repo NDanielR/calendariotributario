@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:8080
+@idCard = 1090474274
+
+### Listar personas - esperado: 200 OK, sin contrasenas
+GET http://localhost:8080/api/person
+
+### Buscar persona por cedula - esperado: 200 OK
+GET http://localhost:8080/api/person/1090474274
+
+### Crear persona - esperado: 201 Created
+POST http://localhost:8080/api/person
+Content-Type: application/json
+
+{
+  "idCard": "1090474274",
+  "name": "Nelson Daniel Ramirez Hernandez",
+  "userNameDian": "n.danielramirez.h@gmail.com",
+  "passwordDian": "1234",
+  "userNameTownHall": "n.danielramirez.h@gmail.com",
+  "passwordTownHall": "1234"
+}
+
+### Actualizar persona - esperado: 200 OK
+# La implementacion actual conserva las contrasenas existentes.
+PUT http://localhost:8080/api/person
+Content-Type: application/json
+
+{
+  "idCard": "1090474272",
+  "name": "Persona de prueba actualizada",
+  "userNameDian": "usuario.dian.actualizado",
+  "userNameTownHall": "usuario.alcaldia.actualizado"
+}
+
+### Consultar los cambios - esperado: 200 OK con los datos actualizados
+GET http://localhost:8080/api/person/1090474274
+
+### Eliminar la persona de prueba - esperado: 204 No Content
+DELETE http://localhost:8080/api/person/1090474274
