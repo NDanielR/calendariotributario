@@ -6,23 +6,23 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public record PersonUpdateDto(
-        @NotNull 
-        @Positive 
-        Long idCard,
+    @NotNull 
+    @Positive 
+    Long idCard,
+      
+    @NotBlank 
+    @Size(max = 255) 
+    String name,
+       
+    @Size(max = 255) 
+    String userNameDian,
+       
+    String passwordDian,
         
-        @NotBlank 
-        @Size(max = 255) 
-        String name,
-        
-        @Size(max = 255) 
-        String userNameDian,
-        
-        String passwordDian,
-        
-        @Size(max = 255) 
-        String userNameTownHall,
-        
-        String passwordTownHall) implements PersonIdentificable {
+    @Size(max = 255) 
+    String userNameTownHall,
+     
+    String passwordTownHall) implements PersonIdentificable {
 
     /*@Override
     public String toString() {
