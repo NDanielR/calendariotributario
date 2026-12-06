@@ -41,8 +41,8 @@ public class Company {
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "owner_id", nullable = false)
-    private Person owner;
+    @JoinColumn(name = "legal_representative_id", nullable = false)
+    private Person legalRepresentative;
 
     @ManyToMany
     @JoinTable(name = "company_cities",
