@@ -13,6 +13,8 @@ import com.dasther.calendariotributario.model.dto.person.PersonResponseDto;
 import com.dasther.calendariotributario.model.dto.person.PersonUpdateDto;
 import com.dasther.calendariotributario.exception.person.PersonAlreadyExistsException;
 import com.dasther.calendariotributario.exception.person.PersonNotFoundException;
+import com.dasther.calendariotributario.exception.person.UserNameDianAlreadyExistsException;
+import com.dasther.calendariotributario.exception.person.UserNameTownHallAlreadyExistsException;
 import com.dasther.calendariotributario.mapper.PersonMapper;
 import com.dasther.calendariotributario.repository.PersonRepository;
 
@@ -52,6 +54,14 @@ public class PersonServiceImpl implements PersonService {
             throw new PersonAlreadyExistsException();
         }
 
+        if (personRepository.existsByUserNameDian(dto.userNameDian())){
+            throw new UserNameDianAlreadyExistsException();
+        }
+
+        if (personRepository.existsByUserNameTownHall(dto.userNameTownHall())) {
+            throw new UserNameTownHallAlreadyExistsException();
+        }
+        
         var person = personMapper.toEntity(dto);
         person.setPasswordDian(encryptionService.encrypt(dto.passwordDian()));
         person.setPasswordTownHall(encryptionService.encrypt(dto.passwordTownHall()));
