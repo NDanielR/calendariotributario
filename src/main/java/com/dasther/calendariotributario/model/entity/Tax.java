@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "taxes")
+@Table(name = "Impuesto")
 @Getter
 @Setter
 @NoArgsConstructor

@@ -21,7 +21,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "companies")
+@Table(name = "Empresas")
 @Getter
 @Setter
 @NoArgsConstructor
