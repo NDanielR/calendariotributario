@@ -25,8 +25,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "vencimientos_empresa", uniqueConstraints = @UniqueConstraint(
-        columnNames = { "obligation_id", "due_date_rule_id" }))
+@Table(name = "vencimientos_empresa", 
+        uniqueConstraints = @UniqueConstraint(
+            columnNames = { "obligation_id",
+                            "due_date_rule_id" }))
+                            
 @Getter
 @Setter
 @NoArgsConstructor

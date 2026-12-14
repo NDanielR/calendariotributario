@@ -16,8 +16,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "Impuestos_por_ciudad", uniqueConstraints = @UniqueConstraint(
-        columnNames = { "city_id", "tax_id" }))
+@Table(name = "Impuestos_por_ciudad",
+        uniqueConstraints = @UniqueConstraint(
+        columnNames = { "city_id", 
+                        "tax_id" }))
+                        
 @Getter
 @Setter
 @NoArgsConstructor

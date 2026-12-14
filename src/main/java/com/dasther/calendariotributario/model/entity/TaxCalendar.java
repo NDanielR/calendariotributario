@@ -25,7 +25,9 @@ import lombok.Setter;
 @Entity
 @Table(name = "calendarios_tributarios", 
         uniqueConstraints = @UniqueConstraint(
-        columnNames = { "city_tax_id", "calendar_year", "periodicity" }))
+            columnNames = { "city_tax_id", 
+                            "calendar_year", 
+                            "periodicity" }))
 @Getter
 @Setter
 @NoArgsConstructor
