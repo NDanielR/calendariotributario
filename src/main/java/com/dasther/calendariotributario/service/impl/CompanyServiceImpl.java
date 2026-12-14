@@ -1,27 +1,21 @@
 package com.dasther.calendariotributario.service.impl;
 
-import java.util.HashSet;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.dasther.calendariotributario.exception.city.CityNotFoundException;
 import com.dasther.calendariotributario.exception.company.CompanyAlreadyExistsException;
 import com.dasther.calendariotributario.exception.company.CompanyNotFoundException;
 import com.dasther.calendariotributario.exception.person.PersonNotFoundException;
-import com.dasther.calendariotributario.exception.tax.TaxNotFoundException;
 import com.dasther.calendariotributario.mapper.CompanyMapper;
 import com.dasther.calendariotributario.model.dto.company.CompanyCreateDto;
 import com.dasther.calendariotributario.model.dto.company.CompanyResponseDto;
 import com.dasther.calendariotributario.model.dto.company.CompanyUpdateDto;
-import com.dasther.calendariotributario.model.entity.City;
 import com.dasther.calendariotributario.model.entity.Company;
-import com.dasther.calendariotributario.model.entity.Tax;
-import com.dasther.calendariotributario.repository.CityRepository;
+import com.dasther.calendariotributario.model.entity.Person;
 import com.dasther.calendariotributario.repository.CompanyRepository;
 import com.dasther.calendariotributario.repository.PersonRepository;
-import com.dasther.calendariotributario.repository.TaxRepository;
 import com.dasther.calendariotributario.service.CompanyService;
 
 @Service 
@@ -30,21 +24,15 @@ public class CompanyServiceImpl implements CompanyService{
 
     private final CompanyRepository companyRepository;
     private final PersonRepository personRepository;
-     private final CityRepository cityRepository;
-    private final TaxRepository taxRepository;
     private final CompanyMapper companyMapper;
     
     
     public CompanyServiceImpl(CompanyRepository companyRepository, 
             PersonRepository personRepository,
-            CityRepository cityRepository, 
-            TaxRepository taxRepository, 
             CompanyMapper companyMapper) {
         
         this.companyRepository = companyRepository;
         this.personRepository = personRepository;
-        this.cityRepository = cityRepository;
-        this.taxRepository = taxRepository;
         this.companyMapper = companyMapper;
     }
 
@@ -71,11 +59,11 @@ public class CompanyServiceImpl implements CompanyService{
             throw new CompanyAlreadyExistsException();
         }
 
-        var company = companyMapper.toEntity(dto);
+       var representative = findRepresentative(
+                dto.legalRepresentativeId());
 
-        assignRelationsCompany(
-            company, dto.legalRepresentativeId(),
-            dto.cityIds(), dto.taxIds());
+        var company = companyMapper.toEntity(dto);
+        company.setLegalRepresentative(representative);
 
         var saved = companyRepository.save(company);
 
@@ -88,13 +76,15 @@ public class CompanyServiceImpl implements CompanyService{
     public CompanyResponseDto update(CompanyUpdateDto dto) {
 
         var company = findCompany(dto.nit());
-        company.setNameCompany(dto.nameCompany());
 
-        assignRelationsCompany(
-            company, dto.legalRepresentativeId(), 
-            dto.cityIds(), dto.taxIds());
+        var representative = findRepresentative(
+                dto.legalRepresentativeId());
+
+        companyMapper.updateEntity(dto, company);
+        company.setLegalRepresentative(representative);
 
         var saved = companyRepository.save(company);
+
         return companyMapper.toResponse(saved);
     }
 
@@ -111,47 +101,8 @@ public class CompanyServiceImpl implements CompanyService{
                 .orElseThrow(CompanyNotFoundException :: new);
     }
 
-    private void assignRelationsCompany(
-            Company company,
-            Long legalRepresentativeId,
-            List<Long> cityIds,
-            List<Long> taxIds) {
-
-        var representative = personRepository.findById(legalRepresentativeId)
+    private Person findRepresentative(Long idCard) {
+        return personRepository.findById(idCard)
                 .orElseThrow(PersonNotFoundException::new);
-
-        var cities = findCities(cityIds);
-
-        var taxes = findTaxes(taxIds);
-
-        company.setLegalRepresentative(representative);
-
-        company.getCities().clear(); //se deja para que no cause conflicto con la lista que ya tenga
-        company.getCities().addAll(cities);
-
-        company.getTaxes().clear();
-        company.getTaxes().addAll(taxes);
-    }
-
-    private List<City> findCities(List<Long> ids) {
-        var uniqueIds = new HashSet<>(ids);
-        var cities = cityRepository.findAllById(uniqueIds);
-
-        if (cities.size() != uniqueIds.size()) {
-            throw new CityNotFoundException();
-        }
-
-        return cities;
-    }
-
-    private List<Tax> findTaxes(List<Long> ids) {
-        var uniqueIds = new HashSet<>(ids);
-        var taxes = taxRepository.findAllById(uniqueIds);
-
-        if (taxes.size() != uniqueIds.size()) {
-            throw new TaxNotFoundException();
-        }
-
-        return taxes;
     }
 }
