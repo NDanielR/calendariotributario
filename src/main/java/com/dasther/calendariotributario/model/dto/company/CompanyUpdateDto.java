@@ -1,7 +1,5 @@
 package com.dasther.calendariotributario.model.dto.company;
 
-import java.util.List;
-
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -20,11 +18,5 @@ public record CompanyUpdateDto(
 
     @NotNull 
     @Positive 
-    Long legalRepresentativeId,
-
-    @NotNull 
-    List<@NotNull @Positive Long> cityIds,
-
-    @NotNull 
-    List<@NotNull @Positive Long> taxIds) {
+    Long legalRepresentativeId) {
 }
