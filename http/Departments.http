@@ -1,0 +1,8 @@
+### Listar departamentos
+GET http://localhost:8080/api/departments
+
+### Buscar por codigo de Departamento
+GET http://localhost:8080/api/departments/34
+
+### Buscar por codigo del dane
+GET http://localhost:8080/api/departments/dane/06

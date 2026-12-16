@@ -1,0 +1,12 @@
+### Listar Municipios
+GET http://localhost:8080/api/municipalities
+
+### Buscar por codigo de Municipio
+GET http://localhost:8080/api/municipalities/26
+
+### Buscar por codigo del dane
+GET http://localhost:8080/api/municipalities/dane/54001
+
+### Listar municipios por Departamento
+GET http://localhost:8080/api/municipalities/department/20
+
