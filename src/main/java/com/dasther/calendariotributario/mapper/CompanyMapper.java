@@ -1,5 +1,6 @@
 package com.dasther.calendariotributario.mapper;
 
+import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -9,7 +10,10 @@ import com.dasther.calendariotributario.model.dto.company.CompanyResponseDto;
 import com.dasther.calendariotributario.model.dto.company.CompanyUpdateDto;
 import com.dasther.calendariotributario.model.entity.Company;
 
-@Mapper(componentModel = "spring", uses = PersonMapper.class)
+@Mapper(componentModel = "spring", 
+        uses = PersonMapper.class, 
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR)
+        
 public interface CompanyMapper {
     
     @Mapping(target = "legalRepresentative", ignore = true)
