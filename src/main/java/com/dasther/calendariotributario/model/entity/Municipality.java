@@ -18,7 +18,7 @@ import lombok.Setter;
 
 @Entity
 @Table(
-    name = "municipalities",
+    name = "municipios",
     indexes = {
         @Index(
             name = "idx_municipality_department",
