@@ -1,9 +1,10 @@
 package com.dasther.calendariotributario.exception.company;
 
-public class CompanyNotFoundException extends RuntimeException{
+import com.dasther.calendariotributario.exception.ApplicationException;
+
+public class CompanyNotFoundException extends ApplicationException{
 
     public CompanyNotFoundException(){
-
-        super("No existe una empresa con ese NIT.");
+        super(CompanyErrorCode.COMPANY_NOT_FOUND);
     }
 }

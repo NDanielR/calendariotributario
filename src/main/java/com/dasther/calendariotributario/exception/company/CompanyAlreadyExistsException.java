@@ -1,10 +1,11 @@
 package com.dasther.calendariotributario.exception.company;
 
-public class CompanyAlreadyExistsException extends RuntimeException{
+import com.dasther.calendariotributario.exception.ApplicationException;
+
+public class CompanyAlreadyExistsException extends ApplicationException{
 
     public CompanyAlreadyExistsException(){
-
-        super("Ya existe una empresa con este NIT.");
+        super(CompanyErrorCode.COMPANY_ALREADY_EXISTS);
     }
     
 }
