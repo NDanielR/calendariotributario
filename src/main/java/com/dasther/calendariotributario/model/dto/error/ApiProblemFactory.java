@@ -5,6 +5,8 @@ import java.time.Instant;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 
+import com.dasther.calendariotributario.exception.ErrorCode;
+
 public final class ApiProblemFactory {
 
     private ApiProblemFactory() {
@@ -21,6 +23,13 @@ public final class ApiProblemFactory {
         problem.setProperty("timestamp", Instant.now());
 
         return problem;
-
     }
+
+    public static ProblemDetail create(ErrorCode error){
+
+        return create(
+            error.getStatus(),
+            error.getMessage(),
+            error.getCode());
+    }  
 }
