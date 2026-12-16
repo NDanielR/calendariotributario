@@ -1,9 +1,10 @@
 package com.dasther.calendariotributario.exception.tax;
 
-public class TaxNotFoundException extends RuntimeException{
+import com.dasther.calendariotributario.exception.ApplicationException;
+
+public class TaxNotFoundException extends ApplicationException{
 
     public TaxNotFoundException(){
-        super("Uno o mas impuestos no existen.");
+        super(TaxErrorCode.TAX_NOT_FOUND);
     }
-    
 }
