@@ -1,9 +1,11 @@
 package com.dasther.calendariotributario.exception.person;
 
-public class PersonNotFoundException extends RuntimeException{
+import com.dasther.calendariotributario.exception.ApplicationException;
+
+public class PersonNotFoundException extends ApplicationException{
 
     public PersonNotFoundException() {
-        super("No existe una persona con esa cédula");
+        super(PersonErrorCode.PERSON_NOT_FOUND);
     }
     
 }

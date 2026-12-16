@@ -1,9 +1,11 @@
 package com.dasther.calendariotributario.exception.person;
 
-public class PersonAlreadyExistsException extends RuntimeException{
+import com.dasther.calendariotributario.exception.ApplicationException;
+
+public class PersonAlreadyExistsException extends ApplicationException{
 
     public PersonAlreadyExistsException(){
-        super("Ya existe una persona con esta cedula");
+        super(PersonErrorCode.PERSON_ALREADY_EXISTS);
     }
     
 }
